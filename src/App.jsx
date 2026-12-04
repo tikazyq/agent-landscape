@@ -64,7 +64,7 @@ function Dates({ lang }) {
 function MarchArticle({ lang }) {
   const locale = lang === "zh" ? "/zh" : "";
   return (
-    <a href={`https://www.marvinzhang.dev${locale}/blog/agent-landscape`}>
+    <a href={`https://www.marvinzhang.dev${locale}/blog/agent-landscape`} target="_blank" rel="noopener noreferrer">
       {t({ en: "Read the original March post", zh: "阅读 3 月原文" }, lang)}
     </a>
   );
