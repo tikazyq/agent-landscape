@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import QRCode from "qrcode";
 import { C, mono, t } from "./shared";
+import { toolCounts } from "./views/ToolEcosystem";
 
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
@@ -80,8 +81,8 @@ const protocols = [
 // Key stats for the hero section
 const stats = [
   { value:"6", label:{en:"Levels",zh:"级别"}, color:"#4d8eff" },
-  { value:"7", label:{en:"Layers",zh:"层级"}, color:"#a78bfa" },
-  { value:"18", label:{en:"Tools",zh:"工具"}, color:"#22d3ee" },
+  { value:String(toolCounts.layers), label:{en:"Tool layers",zh:"工具层级"}, color:"#a78bfa" },
+  { value:String(toolCounts.tools), label:{en:"Tools",zh:"工具"}, color:"#22d3ee" },
   { value:"6", label:{en:"Protocols",zh:"协议"}, color:"#34d399" },
 ];
 
@@ -502,7 +503,7 @@ async function renderPoster(url, lang, title, subtitle) {
   ctx.fillStyle = "#8b949e";
   ctx.font = "14px system-ui, -apple-system, sans-serif";
   ctx.fillText(
-    lang === "zh" ? "覆盖 18 款工具 · 7 层协议架构" : "18 tools mapped · 7-layer protocol architecture",
+    lang === "zh" ? `${toolCounts.tools} 款工具 · ${toolCounts.layers} 个工具层级` : `${toolCounts.tools} tools · ${toolCounts.layers} tool layers`,
     PAD, bottomY + 64
   );
 
@@ -542,7 +543,7 @@ async function renderPoster(url, lang, title, subtitle) {
   ctx.fillStyle = "#383f4a";
   ctx.font = "11px monospace";
   ctx.fillText(
-    lang === "zh" ? "AI Agent Landscape · 2026.3" : "AI Agent Landscape · Mar 2026",
+    lang === "zh" ? "AI Agent Landscape · 2026 年 12 月" : "AI Agent Landscape · Dec 2026",
     PAD, H - 28
   );
 

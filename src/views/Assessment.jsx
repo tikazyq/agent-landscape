@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t, Tag } from "../shared";
+import { C, tint, mono, sans, useWidth, t, Tag } from "../shared";
 import Guide from "./Guide";
 
 const i18n = {
@@ -170,8 +170,8 @@ function AssessmentQuiz({lang, mobile}) {
         <div style={{display:"flex",flexDirection:"column",gap:mobile?12:16}}>
           {questions.map((q,qi)=>(
             <div key={qi} style={{
-              background:answers[qi]!==undefined?C.surface+"88":C.surface,
-              border:`1px solid ${answers[qi]!==undefined?C.green+"44":C.border}`,
+              background:answers[qi]!==undefined?tint(C.surface,"88"):C.surface,
+              border:`1px solid ${answers[qi]!==undefined?tint(C.green,"44"):C.border}`,
               borderRadius:10,padding:mobile?"14px":"18px 20px",
               opacity:answers[qi]!==undefined?0.7:1,
               transition:"all 0.2s ease",
@@ -187,8 +187,8 @@ function AssessmentQuiz({lang, mobile}) {
                   const selected = answers[qi] === opt.score;
                   return (
                     <button key={oi} onClick={()=>setAnswers(prev=>({...prev,[qi]:opt.score}))} style={{
-                      background:selected?C.blue+"18":C.bg,
-                      border:`1px solid ${selected?C.blue+"55":C.border}`,
+                      background:selected?tint(C.blue,"18"):C.bg,
+                      border:`1px solid ${selected?tint(C.blue,"55"):C.border}`,
                       borderRadius:6,padding:mobile?"8px 10px":"10px 12px",
                       cursor:"pointer",textAlign:"left",transition:"all 0.15s ease",
                     }}>
@@ -222,8 +222,8 @@ function AssessmentQuiz({lang, mobile}) {
       {allDone && levelData && (
         <div style={{animation:"fadeUp 0.3s ease"}}>
           <div style={{
-            background:`linear-gradient(135deg,${levelData.color}10,${C.surface})`,
-            border:`1px solid ${levelData.color}44`,borderRadius:12,
+            background:`linear-gradient(135deg,${tint(levelData.color,"10")},${C.surface})`,
+            border:`1px solid ${tint(levelData.color,"44")}`,borderRadius:12,
             padding:mobile?"16px":"24px 28px",
           }}>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
@@ -251,9 +251,9 @@ function AssessmentQuiz({lang, mobile}) {
                 {questions.map((_,qi)=>(
                   <div key={qi} style={{
                     flex:1,borderRadius:2,
-                    background:answers[qi]===0?C.textDim+"44":
-                              answers[qi]===1?C.purple+"66":
-                              answers[qi]===2?C.blue+"88":C.green+"aa",
+                    background:answers[qi]===0?tint(C.textDim,"44"):
+                              answers[qi]===1?tint(C.purple,"66"):
+                              answers[qi]===2?tint(C.blue,"88"):tint(C.green,"aa"),
                     transition:"background 0.3s ease",
                   }}/>
                 ))}
@@ -278,7 +278,7 @@ function AssessmentQuiz({lang, mobile}) {
 
             {/* Next step */}
             <div style={{
-              background:levelData.color+"12",border:`1px solid ${levelData.color}22`,
+              background:tint(levelData.color,"12"),border:`1px solid ${tint(levelData.color,"22")}`,
               borderRadius:8,padding:mobile?"10px 12px":"14px 18px",
             }}>
               <div style={{fontSize:mobile?8:9,fontFamily:mono,color:levelData.color,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>
@@ -294,8 +294,8 @@ function AssessmentQuiz({lang, mobile}) {
               {levels.map((lv,i)=>(
                 <div key={i} style={{
                   flex:1,borderRadius:6,padding:mobile?"8px 4px":"10px 8px",textAlign:"center",
-                  background:i===levelIdx?lv.color+"22":C.bg,
-                  border:`1px solid ${i===levelIdx?lv.color+"55":C.border}`,
+                  background:i===levelIdx?tint(lv.color,"22"):C.bg,
+                  border:`1px solid ${i===levelIdx?tint(lv.color,"55"):C.border}`,
                   transition:"all 0.2s ease",
                 }}>
                   <div style={{fontFamily:mono,fontSize:mobile?10:12,fontWeight:700,color:i===levelIdx?lv.color:C.textDim}}>
@@ -334,7 +334,7 @@ export default function Assessment({lang}) {
         }}>
           {subTabs.map(tb=>(
             <button key={tb.id} onClick={()=>setSubTab(tb.id)} style={{
-              background:subTab===tb.id?C.blue+"22":"transparent",
+              background:subTab===tb.id?tint(C.blue,"22"):"transparent",
               color:subTab===tb.id?C.blue:C.textDim,
               border:"none",padding:mobile?"6px 14px":"7px 20px",
               cursor:"pointer",fontFamily:mono,fontSize:mobile?10:11,

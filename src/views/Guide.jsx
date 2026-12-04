@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t, Tag } from "../shared";
+import { C, tint, mono, sans, useWidth, t, Tag } from "../shared";
 
 const i18n = {
   intro:{
@@ -108,8 +108,8 @@ function OptionButton({opt, selected, onSelect, mobile, lang}) {
   const active = selected === opt.id;
   return (
     <button onClick={()=>onSelect(opt.id)} style={{
-      background: active ? C.blue+"18" : C.surface,
-      border: `1px solid ${active ? C.blue+"55" : C.border}`,
+      background: active ? tint(C.blue,"18") : C.surface,
+      border: `1px solid ${active ? tint(C.blue,"55") : C.border}`,
       borderRadius: 8, padding: mobile?"10px":"12px 16px",
       cursor:"pointer", transition:"all 0.15s ease",
       display:"flex", alignItems:"center", gap:mobile?8:10,
@@ -177,8 +177,8 @@ export default function Guide({lang}) {
       {allAnswered && rec && (
         <div style={{animation:"fadeUp 0.3s ease"}}>
           <div style={{
-            background:`linear-gradient(135deg,${rec.color}10,${C.surface})`,
-            border:`1px solid ${rec.color}44`,borderRadius:12,
+            background:`linear-gradient(135deg,${tint(rec.color,"10")},${C.surface})`,
+            border:`1px solid ${tint(rec.color,"44")}`,borderRadius:12,
             padding:mobile?"16px":"22px 26px",marginBottom:12,
           }}>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:14}}>
@@ -228,7 +228,7 @@ export default function Guide({lang}) {
 
             {/* Next step */}
             <div style={{
-              background:rec.color+"12",border:`1px solid ${rec.color}22`,
+              background:tint(rec.color,"12"),border:`1px solid ${tint(rec.color,"22")}`,
               borderRadius:8,padding:mobile?"10px 12px":"12px 16px",
             }}>
               <div style={{fontSize:mobile?8:9,fontFamily:mono,color:rec.color,fontWeight:700,marginBottom:4,textTransform:"uppercase"}}>

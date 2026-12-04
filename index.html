@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06080d" />
     <meta name="description" content="Multi-Platform AI Agent Interaction Landscape — Protocol Stack, Automation Progression, and Agent System Overview" />
     <!-- Open Graph / WeChat sharing -->
@@ -20,10 +20,21 @@
     <meta name="twitter:image" content="https://agent-landscape.vercel.app/og-image.png" />
     <title>AI Agent Landscape</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/src/refresh.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" />
+    <script>
+      const requestedTheme = new URLSearchParams(location.search).get("theme");
+      let savedTheme;
+      try { savedTheme = localStorage.getItem("theme"); } catch {}
+      const preferredTheme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      const theme = [requestedTheme, savedTheme].find(value => value === "light" || value === "dark") ?? preferredTheme;
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f4f7fa" : "#080a0f";
+    </script>
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       html { -webkit-text-size-adjust: 100%; }
-      body { background: #06080d; overflow-y: auto; -webkit-font-smoothing: antialiased; }
+      body { overflow-y: auto; -webkit-font-smoothing: antialiased; }
       @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
       @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
     </style>

@@ -1,15 +1,13 @@
 import { useState, useEffect } from "react";
-import { C, mono, sans, useWidth, t, Tag } from "../shared";
+import { C, tint, mono, sans, useWidth, t, Tag } from "../shared";
+import AutonomyMarker from "./AutonomyMarker";
 
 const i18n = {
-  barLeft:{en:"👤 Human-driven",zh:"👤 人类驱动"},
-  barRight:{en:"🌐 Agent-driven",zh:"🌐 Agent 驱动"},
   human:{en:"Human",zh:"人"},ai:{en:"AI",zh:"AI"},
   scenes:{en:"TYPICAL SCENARIOS",zh:"典型场景"},
   endpointsLabel:{en:"ENDPOINTS & PROTOCOLS",zh:"接入端 & 协议"},
   harnessLabel:{en:"HARNESS ROLE",zh:"HARNESS 角色"},
   keyShiftLabel:{en:"KEY SHIFT",zh:"关键跃迁"},
-  weAreHere:{en:"WE ARE HERE",zh:"当前位置"},
   mainstream:{en:"MAINSTREAM",zh:"主流"},
   frontier:{en:"FRONTIER",zh:"前沿"},
   evoTitle:{en:"Evolution Pattern",zh:"演进规律"},
@@ -31,12 +29,12 @@ const stages = [
     examples:{en:["Cursor Tab multi-line completion","Copilot inline suggestions","AI-driven code review suggestions"],zh:["Cursor Tab 多行补全","Copilot inline suggestions","AI 驱动的 code review 建议"]},
     endpoints:{en:["IDE / Desktop","Terminal"],zh:["IDE / Desktop","Terminal"]},protocols:["ACP","MCP"],
     harnessRole:{en:"Lightweight — Capability layer manages available Skills/Tools",zh:"轻量 — Capability 层管理可用 Skill/Tool"},keyShift:{en:"From writing code to reviewing changes",zh:"从手动编写到审查修改"}},
-  {level:3,name:{en:"Semi-Autonomous",zh:"半自动"},color:C.amber,glow:C.amberGlow,icon:"🔄",tagline:{en:"Agent plans & executes, human approves key points",zh:"Agent 规划执行，人类审批关键节点"},human:25,agent:75,marker:"frontier",
+  {level:3,name:{en:"Semi-Autonomous",zh:"半自动"},color:C.amber,glow:C.amberGlow,icon:"🔄",tagline:{en:"Agent plans & executes, human approves key points",zh:"Agent 规划执行，人类审批关键节点"},human:25,agent:75,marker:"mainstreamFrontier",
     desc:{en:"Agent receives high-level intent, autonomously plans multi-step actions. Humans intervene at critical decision points.",zh:"Agent 接收高层意图后自主规划多步骤方案，执行文件编辑、测试运行、Git 操作。人类在关键决策点介入审批。"},
     examples:{en:["Claude Code standard mode","Aider multi-file refactoring","Devin task execution + Review"],zh:["Claude Code 标准模式","Aider 多文件重构","Devin 任务执行 + Review"]},
     endpoints:{en:["Terminal (TUI)","IDE","Mobile (approval)"],zh:["Terminal (TUI)","IDE","Mobile (审批)"]},protocols:["ACP","MCP","AG-UI","A2UI"],
     harnessRole:{en:"Core — Governance intercept + Approval Gate + Runtime state machine",zh:"核心 — Governance 拦截 + Approval Gate + Runtime 状态机"},keyShift:{en:"From writing code to describing intent",zh:"从编写代码到描述意图"}},
-  {level:4,name:{en:"Fully Automatic",zh:"全自动"},color:C.green,glow:C.greenGlow,icon:"⚡",tagline:{en:"Agent runs autonomously, notifies human only on exceptions",zh:"Agent 自主闭环，异常才通知人类"},human:5,agent:95,
+  {level:4,name:{en:"Fully Automatic",zh:"全自动"},color:C.green,glow:C.greenGlow,icon:"⚡",tagline:{en:"Agent runs autonomously, notifies human only on exceptions",zh:"Agent 自主闭环，异常才通知人类"},human:5,agent:95,marker:"frontier",
     desc:{en:"Agent runs 24/7 in cloud containers. Only hands off to humans when budget or safety boundaries are exceeded.",zh:"Agent 在云容器中 24/7 运行。仅在超出预算或安全边界时 handoff 人类。"},
     examples:{en:["Headless CI agent auto-fixing tests","Cron code quality scan + repair","Webhook-triggered auto PRs"],zh:["Headless CI agent 自动修 test","Cron 代码质量扫描+修复","Webhook 触发的自动 PR"]},
     endpoints:{en:["Headless / API","Mobile (notifications)"],zh:["Headless / API","Mobile (通知)"]},protocols:["ACP","MCP","AG-UI","A2A"],
@@ -60,7 +58,7 @@ function ProgressBar({human,agent,color,lang,mobile}){
       <span style={{fontSize:mobile?8:9,color:C.textDim,fontFamily:mono,minWidth:mobile?24:28}}>{t(i18n.human,lang)} {human}%</span>
       <div style={{flex:1,height:6,background:C.border,borderRadius:3,overflow:"hidden",display:"flex"}}>
         <div style={{width:`${human}%`,height:"100%",background:`linear-gradient(90deg,${C.textDim},${C.textSub})`,transition:"width 0.6s ease"}}/>
-        <div style={{width:`${agent}%`,height:"100%",background:`linear-gradient(90deg,${color}88,${color})`,transition:"width 0.6s ease"}}/>
+        <div style={{width:`${agent}%`,height:"100%",background:`linear-gradient(90deg,${tint(color,"88")},${color})`,transition:"width 0.6s ease"}}/>
       </div>
       <span style={{fontSize:mobile?8:9,color,fontFamily:mono,minWidth:mobile?24:28,textAlign:"right"}}>{t(i18n.ai,lang)} {agent}%</span>
     </div>
@@ -71,13 +69,13 @@ function StageCard({stage,expanded,onToggle,animDelay,lang,mobile}){
   const[vis,setVis]=useState(false);
   useEffect(()=>{const tm=setTimeout(()=>setVis(true),animDelay);return()=>clearTimeout(tm);},[animDelay]);
   const mk=stage.marker;
-  const mkLabel=mk==="mainstream"?t(i18n.mainstream,lang):mk==="frontier"?t(i18n.frontier,lang):null;
-  const mkColor=mk==="mainstream"?C.blue:mk==="frontier"?C.amber:null;
+  const mkLabel=mk==="mainstream"?t(i18n.mainstream,lang):mk==="frontier"?t(i18n.frontier,lang):mk==="mainstreamFrontier"?`${t(i18n.mainstream,lang)} / ${t(i18n.frontier,lang)}`:null;
+  const mkColor=mk==="mainstream"?C.blue:mk?C.amber:null;
   const isCur=!!mk;
 
   return(
-    <div onClick={onToggle} style={{opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(12px)",transition:"all 0.4s ease",background:expanded?`linear-gradient(135deg,${stage.glow},${C.surface})`:C.surface,border:`1px solid ${isCur&&!expanded?stage.color+"44":expanded?stage.color+"55":C.border}`,borderRadius:10,padding:mobile?"12px 14px":"16px 18px",cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:isCur?`0 0 12px ${stage.color}15`:"none"}}>
-      <div style={{position:"absolute",top:0,left:0,right:0,height:isCur?3:2,background:`linear-gradient(90deg,${stage.color},${isCur?stage.color+"88":"transparent"})`}}/>
+    <div onClick={onToggle} style={{opacity:vis?1:0,transform:vis?"translateY(0)":"translateY(12px)",transition:"all 0.4s ease",background:expanded?`linear-gradient(135deg,${stage.glow},${C.surface})`:C.surface,border:`1px solid ${isCur&&!expanded?tint(stage.color,"44"):expanded?tint(stage.color,"55"):C.border}`,borderRadius:10,padding:mobile?"12px 14px":"16px 18px",cursor:"pointer",position:"relative",overflow:"hidden",boxShadow:isCur?`0 0 12px ${tint(stage.color,"15")}`:"none"}}>
+      <div style={{position:"absolute",top:0,left:0,right:0,height:isCur?3:2,background:`linear-gradient(90deg,${stage.color},${isCur?tint(stage.color,"88"):"transparent"})`}}/>
       <div style={{display:"flex",alignItems:"center",gap:mobile?8:10,marginBottom:8}}>
         <span style={{fontSize:mobile?18:22}}>{stage.icon}</span>
         <div style={{flex:1}}>
@@ -93,10 +91,10 @@ function StageCard({stage,expanded,onToggle,animDelay,lang,mobile}){
       <ProgressBar human={stage.human} agent={stage.agent} color={stage.color} lang={lang} mobile={mobile}/>
       <p style={{fontSize:mobile?10.5:11.5,color:C.textSub,lineHeight:1.6,margin:"10px 0 0",fontFamily:sans}}>{t(stage.desc,lang)}</p>
       {expanded&&(
-        <div style={{marginTop:14,paddingTop:14,borderTop:`1px solid ${stage.color}22`,display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:mobile?"12px":"14px 20px"}}>
+        <div style={{marginTop:14,paddingTop:14,borderTop:`1px solid ${tint(stage.color,"22")}`,display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:mobile?"12px":"14px 20px"}}>
           <div>
             <div style={{fontSize:mobile?8:9,fontFamily:mono,color:stage.color,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>{t(i18n.scenes,lang)}</div>
-            {t(stage.examples,lang).map((e,i)=>(<div key={i} style={{fontSize:mobile?10:10.5,color:C.textSub,lineHeight:1.7,paddingLeft:10,position:"relative"}}><span style={{position:"absolute",left:0,color:stage.color+"88",fontSize:8,top:3}}>▸</span>{e}</div>))}
+            {t(stage.examples,lang).map((e,i)=>(<div key={i} style={{fontSize:mobile?10:10.5,color:C.textSub,lineHeight:1.7,paddingLeft:10,position:"relative"}}><span style={{position:"absolute",left:0,color:tint(stage.color,"88"),fontSize:8,top:3}}>▸</span>{e}</div>))}
           </div>
           <div>
             <div style={{fontSize:mobile?8:9,fontFamily:mono,color:stage.color,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>{t(i18n.endpointsLabel,lang)}</div>
@@ -106,7 +104,7 @@ function StageCard({stage,expanded,onToggle,animDelay,lang,mobile}){
             <div style={{fontSize:mobile?10:10.5,color:C.textSub,lineHeight:1.6}}>{t(stage.harnessRole,lang)}</div>
           </div>
           <div style={{gridColumn:"1 / -1",marginTop:4}}>
-            <div style={{background:stage.glow,border:`1px solid ${stage.color}22`,borderRadius:6,padding:"8px 12px",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+            <div style={{background:stage.glow,border:`1px solid ${tint(stage.color,"22")}`,borderRadius:6,padding:"8px 12px",display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
               <span style={{fontSize:mobile?8:9,fontFamily:mono,color:stage.color,fontWeight:700,whiteSpace:"nowrap"}}>{t(i18n.keyShiftLabel,lang)}</span>
               <span style={{fontSize:mobile?10:11,color:C.text,fontWeight:500}}>{t(stage.keyShift,lang)}</span>
             </div>
@@ -118,7 +116,7 @@ function StageCard({stage,expanded,onToggle,animDelay,lang,mobile}){
 }
 
 function ConnArrow({fromColor,toColor}){
-  return(<div style={{display:"flex",flexDirection:"column",alignItems:"center",padding:"2px 0"}}><div style={{width:1,height:20,background:`linear-gradient(180deg,${fromColor}66,${toColor}66)`}}/><div style={{width:0,height:0,borderLeft:"4px solid transparent",borderRight:"4px solid transparent",borderTop:`5px solid ${toColor}66`}}/></div>);
+  return(<div style={{display:"flex",flexDirection:"column",alignItems:"center",padding:"2px 0"}}><div style={{width:1,height:20,background:`linear-gradient(180deg,${tint(fromColor,"66")},${tint(toColor,"66")})`}}/><div style={{width:0,height:0,borderLeft:"4px solid transparent",borderRight:"4px solid transparent",borderTop:`5px solid ${tint(toColor,"66")}`}}/></div>);
 }
 
 /* ═══ Main View ═══ */
@@ -130,17 +128,8 @@ export default function Progression({lang}){
 
   return(
     <>
-      {/* Gradient bar */}
-      <div style={{maxWidth:720,margin:mobile?"0 auto 16px":"0 auto 24px"}}>
-        <div style={{position:"relative"}}>
-          <div style={{height:4,borderRadius:2,overflow:"hidden",background:`linear-gradient(90deg,${C.textSub},${C.purple},${C.blue},${C.amber},${C.green},${C.cyan})`}}/>
-          <div style={{position:"absolute",left:"45%",top:-1,bottom:-1,width:2,background:C.text,borderRadius:1,boxShadow:`0 0 6px ${C.text}`}}/>
-          <div style={{position:"absolute",left:"45%",top:6,transform:"translateX(-50%)",background:C.amber,color:C.bg,fontSize:mobile?6:8,fontFamily:mono,fontWeight:700,padding:"1px 5px",borderRadius:3,whiteSpace:"nowrap"}}>{t(i18n.weAreHere,lang)}</div>
-        </div>
-        <div style={{display:"flex",justifyContent:"space-between",marginTop:mobile?14:16}}>
-          <span style={{fontSize:mobile?8:9,fontFamily:mono,color:C.textDim}}>{t(i18n.barLeft,lang)}</span>
-          <span style={{fontSize:mobile?8:9,fontFamily:mono,color:C.cyan}}>{t(i18n.barRight,lang)}</span>
-        </div>
+      <div style={{maxWidth:720,margin:"0 auto 24px"}}>
+        <AutonomyMarker lang={lang}/>
       </div>
 
       {/* Stages */}
