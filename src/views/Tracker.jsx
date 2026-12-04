@@ -6,6 +6,8 @@ const scion = "https://github.com/GoogleCloudPlatform/scion";
 const stripe = "https://stripe.dev/blog/stripes-payment-method-factory-orchestrating-agents-for-repeated-custom-integrations";
 const asri = "https://agent-sciences.org/blog/ams/";
 const release = "https://github.com/pingdotgg/t3code/releases/tag/v0.1.13";
+const fleetsReport = "https://hayek.onsager.ai/2026-12/scaling-agent-fleets-10x-public/";
+const orgMethodsReport = "https://hayek.onsager.ai/2026-12/org-management-methods-inventory-public/";
 
 const march = [
   { id: "P1", grade: "partly", horizon: ["H2 2026", "2026 年下半年"],
@@ -27,7 +29,7 @@ const march = [
   { id: "P5", grade: "partly", horizon: ["2027", "2027 年"],
     title: ["One architect matches a small team's output", "一名架构师达到小团队的产出"],
     verdict: ["One fleet reached 133 merges in 24 hours while human decisions queued. There is no matched 100× comparison.", "一支 Agent 团队在 24 小时内完成了 133 次合并，同时出现人工决策排队。尚无对照数据验证 100 倍提升。"],
-    internal: true },
+    report: ["Scaling agent fleets 10× without multiplying human work", "不成倍增加人工，将 Agent 团队扩展 10 倍（英文报告）", fleetsReport] },
   { id: "P6", grade: "early", horizon: ["2028+", "2028 年及以后"],
     title: ["Software engineering splits into two careers", "软件工程分化为两条职业路径"],
     verdict: ["Agent infrastructure is a specialty. A broader split in the job market remains unmeasured.", "Agent 基础设施已成为一个专业方向，更广泛的职业分化尚无数据。"],
@@ -78,12 +80,12 @@ const blog = [
     title: ["Independent audit catches correlated errors", "独立审查能发现相关性错误"],
     verdict: ["Shared reasoning increased correlated errors in experiments. Independent review in one fleet also caught issues after green CI.", "实验发现，共用推理过程会增加相关性错误。一支 Agent 团队的独立审查也在 CI 通过后发现了问题。"],
     post: "vsm-cybernetics-system-organization", postTitle: ["Cybernetics and AI Agents: A Forgotten Old Language", "控制论与 AI 智能体：那门被遗忘的旧语言"],
-    sources: [["ASRI", asri]], internal: true },
+    sources: [["ASRI", asri]], report: ["Human org-management methods our agent team already runs", "Agent 团队已运行的人类组织管理方法（英文报告）", orgMethodsReport] },
   { id: "B5", date: "2026-07-27", grade: "right", horizon: ["At fleet scale", "达到团队规模后"],
     title: ["Serial human attention caps parallel fleets", "人的注意力限制 Agent 并行规模"],
     verdict: ["At p90 in one fleet, coordination queued for almost seven minutes. Workers queued for seconds.", "在一支 Agent 团队中，按第 90 百分位计，协调排队接近七分钟，执行任务派发仅需几秒。"],
     post: "cheap-code-scarce-attention", postTitle: ["Cheap Code, Scarce Attention", "便宜的是代码，贵的是注意力"],
-    internal: true },
+    report: ["Scaling agent fleets 10× without multiplying human work", "不成倍增加人工，将 Agent 团队扩展 10 倍（英文报告）", fleetsReport] },
   { id: "B6", date: "2026-11-17", grade: "early", horizon: ["After a stable API launches", "稳定版 API 发布后"],
     title: ["A versioned extension API gives T3 Code a durable advantage", "版本化扩展 API 为 T3 Code 提供长期优势"],
     verdict: ["The stable release still has no formal versioned extension API to test.", "稳定版尚未提供可用于验证的正式版本化扩展 API。"],
@@ -143,6 +145,11 @@ export default function Tracker({ lang }) {
               <p className="card-meta"><time dateTime={date}>{dateFormat.format(new Date(date))}</time> · {bet.horizon[locale]}</p>
               <p>{bet.verdict[locale]}</p>
               <div className="evidence">
+                {bet.report && (
+                  <a href={bet.report[2]} target="_blank" rel="noopener noreferrer">
+                    {t({ en: "[Measured internally]", zh: "[内部实测]" }, lang)} {bet.report[locale]}
+                  </a>
+                )}
                 {bet.sources?.map(([name, href]) => (
                   <a key={href} href={href}>{t({ en: "[Public source]", zh: "[公开来源]" }, lang)} {name}</a>
                 ))}

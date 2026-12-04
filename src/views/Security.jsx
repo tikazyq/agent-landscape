@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { C, tint, mono, sans, useWidth, t } from "../shared";
 
+const orgMethodsReport = "https://hayek.onsager.ai/2026-12/org-management-methods-inventory-public/";
+
 const i18n = {
   intro:{
     en:"As agents gain autonomy (L3→L5), security and governance become the critical bottleneck. Here are the key threat vectors and defense patterns.",
@@ -220,7 +222,12 @@ const safeguards = [
   },
   {
     title: {en:"Use independent read-only review",zh:"使用独立的只读审查"},
-    detail: {en:"Give a separate reviewer read access to the brief, diff and CI evidence. In one fleet, independent review found problems after green CI. [Measured internally]",zh:"由独立审查者以只读权限查看任务要求、代码差异和 CI 证据。一支 Agent 团队的独立审查曾在 CI 通过后发现问题。[内部实测]"},
+    detail: {en:"Give a separate reviewer read access to the brief, diff and CI evidence. In one fleet, independent review found problems after green CI.",zh:"由独立审查者以只读权限查看任务要求、代码差异和 CI 证据。一支 Agent 团队的独立审查曾在 CI 通过后发现问题。"},
+    report: {
+      href: orgMethodsReport,
+      en: "Human org-management methods our agent team already runs",
+      zh: "Agent 团队已运行的人类组织管理方法（英文报告）",
+    },
   },
   {
     title: {en:"Make approval boundaries explicit",zh:"明确审批边界"},
@@ -240,10 +247,17 @@ export default function Security({lang}) {
   return (
     <>
       <div className="card-grid">
-        {safeguards.map(({title, detail}) => (
+        {safeguards.map(({title, detail, report}) => (
           <article className="refresh-card" key={title.en}>
             <h3>{t(title,lang)}</h3>
             <p>{t(detail,lang)}</p>
+            {report && (
+              <div className="evidence">
+                <a href={report.href} target="_blank" rel="noopener noreferrer">
+                  {t({ en: "[Measured internally]", zh: "[内部实测]" }, lang)} {t(report, lang)}
+                </a>
+              </div>
+            )}
           </article>
         ))}
       </div>
