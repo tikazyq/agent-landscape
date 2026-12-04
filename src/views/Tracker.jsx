@@ -38,7 +38,7 @@ const march = [
     internal: true, sources: [["Stack Overflow", survey]] },
   { id: "P8", grade: "right", horizon: ["2027", "2027 年"],
     title: ["Agent budgets get their own line item", "Agent 支出成为独立预算项"],
-    verdict: ["One fleet tracks daily spending caps and cost per merge.", "一支 Agent 团队已设置每日支出上限，并按合并核算成本。"],
+    verdict: ["Cost per merge is tracked daily. Budget alerts trigger when projected daily spend exceeds 1.5× the 7-day average; there is no enforced daily dollar cap.", "每日跟踪单次合并成本。预计日支出超过近 7 日均值的 1.5 倍时会触发预算提醒；目前没有强制执行的每日金额上限。"],
     internal: true },
   { id: "P9", grade: "partly", horizon: ["H2 2026", "2026 年下半年"],
     title: ["AI editors lose their moat", "AI 编辑器失去原有壁垒"],
@@ -62,26 +62,32 @@ const blog = [
   { id: "B1", date: "2026-01-24", grade: "right", horizon: ["2025–26 inflection", "2025–26 年转折期"],
     title: ["Production reliability drives agent engineering", "生产可靠性成为 Agent 工程的重心"],
     verdict: ["With the model held fixed, changing how agents were organized improved results in specific tests.", "在特定测试中，底层模型保持不变，调整 Agent 的组织方式就改善了结果。"],
+    post: "ai-agents-engineering", postTitle: ["AI Agents: Engineering Over Intelligence", "AI 智能体：工程高于智能"],
     sources: [["ASRI", asri], ["Stripe", stripe]] },
   { id: "B2", date: "2026-04-21", grade: "partly", horizon: ["2027 and the next decade", "2027 年及未来十年"],
     title: ["Delivery infrastructure captures value", "交付基础设施获得更多价值"],
     verdict: ["Factories invest in repeatable environments and CI. The share of value they capture takes longer to measure.", "软件工厂已投入建设可复用环境与 CI。它们能获得多少价值仍需时间验证。"],
+    post: "ai-last-mile-infrastructure", postTitle: ["The Last Mile of AI Is Infrastructure, Not Intelligence", "AI 的最后一公里，不是智能，是基础设施"],
     sources: [["Stripe", stripe]] },
   { id: "B3", date: "2026-04-21", grade: "partly", horizon: ["Emerging in 2026", "2026 年开始出现"],
     title: ["Reliability engineers shift toward agent platforms", "可靠性工程师转向 Agent 平台"],
     verdict: ["Sandboxed runtime work is growing. Humans still oversee stateful production systems.", "沙箱运行环境受到更多关注。有状态的生产系统仍由人监督。"],
+    post: "ai-last-mile-infrastructure", postTitle: ["The Last Mile of AI Is Infrastructure, Not Intelligence", "AI 的最后一公里，不是智能，是基础设施"],
     sources: [["Scion", scion], ["Stack Overflow", survey + "/ai/data"]] },
   { id: "B4", date: "2026-05-12", grade: "right", horizon: ["When operations are delegated", "委派运营之后"],
     title: ["Independent audit catches correlated errors", "独立审查能发现相关性错误"],
     verdict: ["Shared reasoning increased correlated errors in experiments. Independent review in one fleet also caught issues after green CI.", "实验发现，共用推理过程会增加相关性错误。一支 Agent 团队的独立审查也在 CI 通过后发现了问题。"],
+    post: "vsm-cybernetics-system-organization", postTitle: ["Cybernetics and AI Agents: A Forgotten Old Language", "控制论与 AI 智能体：那门被遗忘的旧语言"],
     sources: [["ASRI", asri]], internal: true },
   { id: "B5", date: "2026-07-27", grade: "right", horizon: ["At fleet scale", "达到团队规模后"],
     title: ["Serial human attention caps parallel fleets", "人的注意力限制 Agent 并行规模"],
     verdict: ["At p90 in one fleet, coordination queued for almost seven minutes. Workers queued for seconds.", "在一支 Agent 团队中，按第 90 百分位计，协调排队接近七分钟，执行任务派发仅需几秒。"],
+    post: "cheap-code-scarce-attention", postTitle: ["Cheap Code, Scarce Attention", "便宜的是代码，贵的是注意力"],
     internal: true },
   { id: "B6", date: "2026-11-17", grade: "early", horizon: ["After a stable API launches", "稳定版 API 发布后"],
     title: ["A versioned extension API gives T3 Code a durable advantage", "版本化扩展 API 为 T3 Code 提供长期优势"],
     verdict: ["The stable release still has no formal versioned extension API to test.", "稳定版尚未提供可用于验证的正式版本化扩展 API。"],
+    post: "t3-code-the-vs-code-of-the-ai-agent-era", postTitle: ["T3 Code: The VS Code of the AI Agent Era?", "T3 Code：AI Agent 时代的 VS Code？"],
     sources: [["T3 Code", release]] },
 ];
 
@@ -140,6 +146,11 @@ export default function Tracker({ lang }) {
                 {bet.sources?.map(([name, href]) => (
                   <a key={href} href={href}>{t({ en: "[Public source]", zh: "[公开来源]" }, lang)} {name}</a>
                 ))}
+                {bet.post && (
+                  <a className="blog-post-link" href={`https://www.marvinzhang.dev${lang === "zh" ? "/zh" : ""}/blog/${bet.post}`} target="_blank" rel="noopener noreferrer">
+                    {t({ en: `Read the blog post: ${bet.postTitle[0]}`, zh: `阅读博客原文：${bet.postTitle[1]}` }, lang)}
+                  </a>
+                )}
                 {bet.internal && <span>{t({ en: "[Measured internally]", zh: "[内部实测]" }, lang)}</span>}
               </div>
             </article>

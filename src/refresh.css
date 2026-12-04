@@ -75,6 +75,8 @@ button.pill { cursor: pointer; }
 .card-meta, .evidence { color: var(--text-dim); }
 .card-meta time { font-family: var(--mono); }
 .evidence { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; }
+.blog-post-link { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-alt); padding: 2px 8px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.blog-post-link:hover, .blog-post-link:focus-visible { text-decoration: underline; }
 .status { color: var(--accent); }
 .score-filters { margin: 12px 0; }
 .march-baseline { margin-top: 16px; }
