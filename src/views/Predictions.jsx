@@ -1,11 +1,6 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t } from "../shared";
+import { C, tint, mono, sans, useWidth, t } from "../shared";
 import Tracker from "./Tracker";
-
-const tabLabels = {
-  predictions:{en:"Predictions",zh:"预测"},
-  tracker:{en:"Tracker",zh:"追踪"},
-};
 
 const i18n = {
   horizon:{en:"PREDICTION HORIZON",zh:"预测时间线"},
@@ -245,14 +240,14 @@ function PredictionCard({p, expanded, onToggle, lang, mobile}) {
   const dim = dimensions.find(d=>d.id===p.dim);
   return (
     <div onClick={onToggle} style={{
-      background:expanded?`linear-gradient(135deg,${p.color}08,${C.surface})`:C.surface,
-      border:`1px solid ${expanded?p.color+"44":C.border}`,
+      background:expanded?`linear-gradient(135deg,${tint(p.color,"08")},${C.surface})`:C.surface,
+      border:`1px solid ${expanded?tint(p.color,"44"):C.border}`,
       borderRadius:10, padding:mobile?"13px 14px":"16px 20px",
       cursor:"pointer", transition:"all 0.15s ease",
       borderLeft:`3px solid ${p.color}`,
     }}>
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:6,flexWrap:"wrap"}}>
-        <span style={{fontSize:mobile?8:9,fontFamily:mono,fontWeight:600,color:dim?.color,background:dim?.color+"18",padding:"2px 6px",borderRadius:3,border:`1px solid ${dim?.color}22`}}>
+        <span style={{fontSize:mobile?8:9,fontFamily:mono,fontWeight:600,color:dim?.color,background:tint(dim?.color,"18"),padding:"2px 6px",borderRadius:3,border:`1px solid ${tint(dim?.color,"22")}`}}>
           {dim?.icon} {t(dim?.label,lang)}
         </span>
         <span style={{fontSize:mobile?8:9,fontFamily:mono,color:C.textDim}}>{t(horizonMap[p.horizon],lang)}</span>
@@ -268,14 +263,14 @@ function PredictionCard({p, expanded, onToggle, lang, mobile}) {
       </div>
 
       {expanded && (
-        <div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${p.color}22`,display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:mobile?10:16}}>
+        <div style={{marginTop:12,paddingTop:12,borderTop:`1px solid ${tint(p.color,"22")}`,display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:mobile?10:16}}>
           <div>
             <div style={{fontSize:mobile?8:9,fontFamily:mono,color:p.color,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>
               {t(i18n.signal,lang)}
             </div>
             {t(p.signals,lang).map((s,i)=>(
               <div key={i} style={{fontSize:mobile?10:10.5,color:C.textSub,lineHeight:1.6,paddingLeft:10,position:"relative"}}>
-                <span style={{position:"absolute",left:0,color:p.color+"88",fontSize:8,top:3}}>▸</span>{s}
+                <span style={{position:"absolute",left:0,color:tint(p.color,"88"),fontSize:8,top:3}}>▸</span>{s}
               </div>
             ))}
           </div>
@@ -284,7 +279,7 @@ function PredictionCard({p, expanded, onToggle, lang, mobile}) {
               {t(i18n.implication,lang)}
             </div>
             <div style={{
-              background:p.color+"12",border:`1px solid ${p.color}22`,
+              background:tint(p.color,"12"),border:`1px solid ${tint(p.color,"22")}`,
               borderRadius:6,padding:mobile?"8px 10px":"10px 14px",
               fontSize:mobile?10.5:11.5,color:C.text,lineHeight:1.6,fontStyle:"italic",
             }}>
@@ -310,17 +305,17 @@ function PredictionsList({lang, mobile}) {
       {/* Dimension filter */}
       <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:mobile?4:6,marginBottom:mobile?14:20,flexWrap:"wrap"}}>
         <button onClick={()=>setFilter("all")} style={{
-          background:filter==="all"?C.textSub+"22":"transparent",
+          background:filter==="all"?tint(C.textSub,"22"):"transparent",
           color:filter==="all"?C.text:C.textDim,
-          border:`1px solid ${filter==="all"?C.textSub+"44":C.border}`,
+          border:`1px solid ${filter==="all"?tint(C.textSub,"44"):C.border}`,
           borderRadius:12,padding:mobile?"4px 10px":"5px 14px",cursor:"pointer",
           fontFamily:mono,fontSize:mobile?9:10,fontWeight:filter==="all"?700:400,
         }}>{t(i18n.all,lang)}</button>
         {dimensions.map(d=>(
           <button key={d.id} onClick={()=>setFilter(d.id)} style={{
-            background:filter===d.id?d.color+"22":"transparent",
+            background:filter===d.id?tint(d.color,"22"):"transparent",
             color:filter===d.id?d.color:C.textDim,
-            border:`1px solid ${filter===d.id?d.color+"44":C.border}`,
+            border:`1px solid ${filter===d.id?tint(d.color,"44"):C.border}`,
             borderRadius:12,padding:mobile?"4px 10px":"5px 14px",cursor:"pointer",
             fontFamily:mono,fontSize:mobile?9:10,fontWeight:filter===d.id?700:400,
             display:"flex",alignItems:"center",gap:4,
@@ -342,41 +337,20 @@ function PredictionsList({lang, mobile}) {
 }
 
 export default function Predictions({lang}) {
-  const w = useWidth();
-  const mobile = w < 640;
-  const [subTab, setSubTab] = useState("predictions");
-
-  const subTabs = [
-    {id:"predictions",label:tabLabels.predictions,icon:"🔭"},
-    {id:"tracker",label:tabLabels.tracker,icon:"📡"},
-  ];
-
+  const mobile = useWidth() < 640;
   return (
-    <div style={{maxWidth:760,margin:"0 auto"}}>
-      {/* Sub-tab toggle */}
-      <div style={{display:"flex",justifyContent:"center",marginBottom:mobile?14:20}}>
-        <div style={{
-          display:"inline-flex",background:C.surface,
-          border:`1px solid ${C.border}`,borderRadius:20,overflow:"hidden",
-        }}>
-          {subTabs.map(tb=>(
-            <button key={tb.id} onClick={()=>setSubTab(tb.id)} style={{
-              background:subTab===tb.id?C.amber+"22":"transparent",
-              color:subTab===tb.id?C.amber:C.textDim,
-              border:"none",padding:mobile?"6px 14px":"7px 20px",
-              cursor:"pointer",fontFamily:mono,fontSize:mobile?10:11,
-              fontWeight:subTab===tb.id?700:400,transition:"all 0.15s ease",
-              display:"flex",alignItems:"center",gap:5,
-            }}>
-              <span style={{fontSize:mobile?12:14}}>{tb.icon}</span>
-              {t(tb.label,lang)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {subTab === "predictions" && <PredictionsList lang={lang} mobile={mobile}/>}
-      {subTab === "tracker" && <Tracker lang={lang}/>}
-    </div>
+    <section className="refresh-section" aria-labelledby="scorecard-title">
+      <h2 id="scorecard-title">{t({en:"Predictions Scorecard",zh:"预测成绩单"}, lang)}</h2>
+      <Tracker lang={lang}/>
+      <details className="march-baseline">
+        <summary>{t({en:"Original March 2026 forecasts",zh:"查看 2026 年 3 月原始预测"}, lang)}</summary>
+        <p className="section-note">
+          <a href="https://github.com/tikazyq/agent-landscape/blob/dcd5107e1bcc41a2719fdceefe2f5e3dbd306e34/src/views/Tracker.jsx">
+            {t({en:"March tracker confidence and evidence archive",zh:"查看 3 月追踪器的确信度和证据存档"},lang)}
+          </a>
+        </p>
+        <PredictionsList lang={lang} mobile={mobile}/>
+      </details>
+    </section>
   );
 }

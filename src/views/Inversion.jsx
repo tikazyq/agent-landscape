@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t } from "../shared";
+import { C, tint, mono, sans, useWidth, t } from "../shared";
 
 const i18n = {
   timeAxis:{en:"Human Time Investment",zh:"人类时间投入"},
@@ -67,7 +67,7 @@ function Bar({pct, color, label, maxW, mobile}) {
       <div style={{flex:1,height:mobile?14:18,background:C.border,borderRadius:4,overflow:"hidden",position:"relative"}}>
         <div style={{
           width:`${pct}%`,height:"100%",
-          background:`linear-gradient(90deg,${color}88,${color})`,
+          background:`linear-gradient(90deg,${tint(color,"88")},${color})`,
           borderRadius:4,transition:"width 0.6s ease",
         }}/>
         <span style={{
@@ -96,8 +96,8 @@ export default function Inversion({lang}) {
         <div style={{display:"flex",justifyContent:"center",gap:mobile?4:8,marginBottom:mobile?14:20}}>
           {levels.map((lv,i)=>(
             <button key={i} onClick={()=>setSelected(i)} style={{
-              background:selected===i?lv.color+"22":"transparent",
-              border:`1px solid ${selected===i?lv.color+"66":C.border}`,
+              background:selected===i?tint(lv.color,"22"):"transparent",
+              border:`1px solid ${selected===i?tint(lv.color,"66"):C.border}`,
               borderRadius:8,padding:mobile?"8px 8px":"10px 14px",cursor:"pointer",
               transition:"all 0.15s ease",minWidth:mobile?42:56,
               borderTop:`${selected===i?3:1}px solid ${selected===i?lv.color:C.border}`,
@@ -150,8 +150,8 @@ export default function Inversion({lang}) {
 
       {/* Detail card */}
       <div style={{
-        background:`linear-gradient(135deg,${lv.color}08,${C.surface})`,
-        border:`1px solid ${lv.color}33`,borderRadius:10,
+        background:`linear-gradient(135deg,${tint(lv.color,"08")},${C.surface})`,
+        border:`1px solid ${tint(lv.color,"33")}`,borderRadius:10,
         padding:mobile?"14px":"18px 22px",marginBottom:mobile?12:16,
       }}>
         <div style={{display:"grid",gridTemplateColumns:mobile?"1fr":"1fr 1fr",gap:mobile?12:20}}>
@@ -172,7 +172,7 @@ export default function Inversion({lang}) {
 
       {/* Paradox callout */}
       <div style={{
-        background:C.surfaceAlt,border:`1px solid ${C.amber}22`,borderRadius:10,
+        background:C.surfaceAlt,border:`1px solid ${tint(C.amber,"22")}`,borderRadius:10,
         padding:mobile?"14px":"18px 22px",borderLeft:`3px solid ${C.amber}`,
       }}>
         <div style={{fontFamily:mono,fontSize:mobile?12:14,fontWeight:700,color:C.amber,marginBottom:8}}>

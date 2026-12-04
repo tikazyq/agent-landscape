@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { C, mono, sans, useWidth, t, Tag } from "../shared";
+import { C, tint, mono, sans, useWidth, t, Tag } from "../shared";
 
 const i18n = {
   selectStage:{en:"Select a stage to see a real workflow",zh:"选择阶段查看真实工作流"},
@@ -121,7 +121,7 @@ function Step({step, index, color, lang, mobile}) {
       <div style={{display:"flex",flexDirection:"column",alignItems:"center",minWidth:mobile?24:32}}>
         <div style={{
           width:mobile?20:24, height:mobile?20:24, borderRadius:"50%",
-          background:wc+"22", border:`2px solid ${wc}`,
+          background:tint(wc,"22"), border:`2px solid ${wc}`,
           display:"flex", alignItems:"center", justifyContent:"center",
           fontSize:mobile?10:12,
         }}>{whoIcons[step.who]}</div>
@@ -141,9 +141,9 @@ function Step({step, index, color, lang, mobile}) {
         <div style={{display:"flex",flexWrap:"wrap",gap:3,marginTop:6}}>
           {step.tools.map((tool,i) => (
             <span key={i} style={{
-              fontSize:mobile?7:8, color:color, background:color+"15",
+              fontSize:mobile?7:8, color:color, background:tint(color,"15"),
               padding:"1px 5px", borderRadius:3, fontFamily:mono, fontWeight:500,
-              border:`1px solid ${color}22`,
+              border:`1px solid ${tint(color,"22")}`,
             }}>{tool}</span>
           ))}
         </div>
@@ -170,7 +170,7 @@ export default function Examples({lang}) {
           {examples.map((e,i) => (
             <button key={i} onClick={()=>setSelected(i)} style={{
               background: selected===i ? e.glow : C.surface,
-              border:`1px solid ${selected===i ? e.color+"66" : C.border}`,
+              border:`1px solid ${selected===i ? tint(e.color,"66") : C.border}`,
               borderRadius:mobile?6:8, padding:mobile?"8px 4px":"10px 8px",
               cursor:"pointer", transition:"all 0.15s ease",
               borderTop:`${selected===i?3:2}px solid ${e.color}`,
@@ -188,7 +188,7 @@ export default function Examples({lang}) {
         {/* Header */}
         <div style={{
           background:`linear-gradient(135deg,${ex.glow},${C.surface})`,
-          border:`1px solid ${ex.color}33`,
+          border:`1px solid ${tint(ex.color,"33")}`,
           borderRadius:10, padding:mobile?"14px 14px":"18px 20px",
           marginBottom:mobile?12:16,
         }}>
@@ -220,7 +220,7 @@ export default function Examples({lang}) {
 
         {/* Insight */}
         <div style={{
-          background:ex.glow, border:`1px solid ${ex.color}22`,
+          background:ex.glow, border:`1px solid ${tint(ex.color,"22")}`,
           borderRadius:10, padding:mobile?"12px 14px":"16px 18px",
         }}>
           <div style={{fontSize:mobile?8:9,fontFamily:mono,color:ex.color,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>

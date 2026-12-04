@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t } from "../shared";
+import { C, tint, mono, sans, useWidth, t } from "../shared";
 
 const i18n = {
   intro:{
@@ -133,8 +133,8 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
   const domain = domains.find(d=>d.id===item.domain);
   return (
     <div onClick={onToggle} style={{
-      background:expanded?`linear-gradient(135deg,${item.color}10,${C.surface})`:C.surface,
-      border:`1px solid ${expanded?item.color+"44":C.border}`,
+      background:expanded?`linear-gradient(135deg,${tint(item.color,"10")},${C.surface})`:C.surface,
+      border:`1px solid ${expanded?tint(item.color,"44"):C.border}`,
       borderRadius:10, padding:mobile?"14px":"18px 20px",
       cursor:"pointer", transition:"all 0.2s ease",
       borderLeft:`3px solid ${item.color}`,
@@ -143,15 +143,15 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:8,flexWrap:"wrap"}}>
         <span style={{
           fontSize:mobile?8:9,fontFamily:mono,fontWeight:600,
-          color:domain?.color,background:domain?.color+"18",
-          padding:"2px 6px",borderRadius:3,border:`1px solid ${domain?.color}22`,
+          color:domain?.color,background:tint(domain?.color,"18"),
+          padding:"2px 6px",borderRadius:3,border:`1px solid ${tint(domain?.color,"22")}`,
         }}>
           {domain?.icon} {t(domain?.label,lang)}
         </span>
         <span style={{
           fontSize:mobile?8:9,fontFamily:mono,fontWeight:600,
-          color:C.rose,background:C.rose+"18",
-          padding:"2px 6px",borderRadius:3,border:`1px solid ${C.rose}22`,
+          color:C.rose,background:tint(C.rose,"18"),
+          padding:"2px 6px",borderRadius:3,border:`1px solid ${tint(C.rose,"22")}`,
         }}>
           {t(i18n.level,lang)}: {item.criticalAt}
         </span>
@@ -159,8 +159,8 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
           {item.protocols.map((p,i)=>(
             <span key={i} style={{
               fontSize:mobile?7:8,fontFamily:mono,color:C.blue,
-              background:C.blue+"18",padding:"1px 5px",borderRadius:3,
-              border:`1px solid ${C.blue}22`,
+              background:tint(C.blue,"18"),padding:"1px 5px",borderRadius:3,
+              border:`1px solid ${tint(C.blue,"22")}`,
             }}>{p}</span>
           ))}
         </div>
@@ -177,14 +177,14 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
       </div>
 
       {expanded && (
-        <div style={{marginTop:14,paddingTop:14,borderTop:`1px solid ${item.color}22`}}>
+        <div style={{marginTop:14,paddingTop:14,borderTop:`1px solid ${tint(item.color,"22")}`}}>
           {/* Real-world scenario */}
           <div style={{marginBottom:14}}>
             <div style={{fontSize:mobile?8:9,fontFamily:mono,color:C.rose,fontWeight:700,marginBottom:6,textTransform:"uppercase",letterSpacing:"0.05em"}}>
               {t(i18n.realWorld,lang)}
             </div>
             <div style={{
-              background:C.rose+"08",border:`1px solid ${C.rose}18`,
+              background:tint(C.rose,"08"),border:`1px solid ${tint(C.rose,"18")}`,
               borderRadius:6,padding:mobile?"10px 12px":"12px 16px",
               fontSize:mobile?10:11,color:C.textSub,lineHeight:1.6,
               fontFamily:mono,
@@ -199,7 +199,7 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
               {t(i18n.defense,lang)}
             </div>
             <div style={{
-              background:C.green+"12",border:`1px solid ${C.green}22`,
+              background:tint(C.green,"12"),border:`1px solid ${tint(C.green,"22")}`,
               borderRadius:8,padding:mobile?"10px 12px":"12px 16px",
               fontSize:mobile?11:12.5,color:C.text,lineHeight:1.7,
               fontFamily:sans,
@@ -213,6 +213,21 @@ function ThreatCard({item, expanded, onToggle, lang, mobile}) {
   );
 }
 
+const safeguards = [
+  {
+    title: {en:"Isolate each run",zh:"隔离每次运行"},
+    detail: {en:"Start jobs in disposable sandboxes from a known environment. Scope filesystem access, credentials and network egress to each job. Keep resource limits and retain the diff, logs and test artifacts for review.",zh:"从已知环境启动一次性沙箱。按任务限制文件访问、凭证和网络出口。设置资源上限，保留代码差异、日志和测试产物供审查。"},
+  },
+  {
+    title: {en:"Use independent read-only review",zh:"使用独立的只读审查"},
+    detail: {en:"Give a separate reviewer read access to the brief, diff and CI evidence. In one fleet, independent review found problems after green CI. [Measured internally]",zh:"由独立审查者以只读权限查看任务要求、代码差异和 CI 证据。一支 Agent 团队的独立审查曾在 CI 通过后发现问题。[内部实测]"},
+  },
+  {
+    title: {en:"Make approval boundaries explicit",zh:"明确审批边界"},
+    detail: {en:"Approve task scope when work starts. Require a separate decision for production changes, publishing, new permissions and irreversible actions. Queue routine decisions during quiet hours and escalate only defined emergencies.",zh:"任务开始时批准工作范围。生产变更、发布、权限提升和不可逆操作各需明确决策。免打扰时段内将常规审批排队，只升级预先定义的紧急情况。"},
+  },
+];
+
 export default function Security({lang}) {
   const w = useWidth();
   const mobile = w < 640;
@@ -223,7 +238,18 @@ export default function Security({lang}) {
   const filtered = filter === "all" ? threats : threats.filter(th=>th.domain===filter);
 
   return (
-    <div style={{maxWidth:760,margin:"0 auto"}}>
+    <>
+      <div className="card-grid">
+        {safeguards.map(({title, detail}) => (
+          <article className="refresh-card" key={title.en}>
+            <h3>{t(title,lang)}</h3>
+            <p>{t(detail,lang)}</p>
+          </article>
+        ))}
+      </div>
+      <details className="march-baseline">
+        <summary>{t({en:"Explore threats and defenses",zh:"查看常见威胁与防御方式"},lang)}</summary>
+        <div style={{maxWidth:760,margin:"0 auto"}}>
       <div style={{fontSize:mobile?10.5:12,color:C.textSub,textAlign:"center",marginBottom:mobile?14:20,lineHeight:1.6}}>
         {t(i18n.intro,lang)}
       </div>
@@ -231,17 +257,17 @@ export default function Security({lang}) {
       {/* Domain filter */}
       <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:mobile?4:6,marginBottom:mobile?14:20,flexWrap:"wrap"}}>
         <button onClick={()=>setFilter("all")} style={{
-          background:filter==="all"?C.textSub+"22":"transparent",
+          background:filter==="all"?tint(C.textSub,"22"):"transparent",
           color:filter==="all"?C.text:C.textDim,
-          border:`1px solid ${filter==="all"?C.textSub+"44":C.border}`,
+          border:`1px solid ${filter==="all"?tint(C.textSub,"44"):C.border}`,
           borderRadius:12,padding:mobile?"4px 10px":"5px 14px",cursor:"pointer",
           fontFamily:mono,fontSize:mobile?9:10,fontWeight:filter==="all"?700:400,
         }}>{t(i18n.all,lang)}</button>
         {domains.map(d=>(
           <button key={d.id} onClick={()=>setFilter(d.id)} style={{
-            background:filter===d.id?d.color+"22":"transparent",
+            background:filter===d.id?tint(d.color,"22"):"transparent",
             color:filter===d.id?d.color:C.textDim,
-            border:`1px solid ${filter===d.id?d.color+"44":C.border}`,
+            border:`1px solid ${filter===d.id?tint(d.color,"44"):C.border}`,
             borderRadius:12,padding:mobile?"4px 10px":"5px 14px",cursor:"pointer",
             fontFamily:mono,fontSize:mobile?9:10,fontWeight:filter===d.id?700:400,
             display:"flex",alignItems:"center",gap:4,
@@ -259,6 +285,8 @@ export default function Security({lang}) {
             onToggle={()=>toggle(item.id)} lang={lang} mobile={mobile}/>
         ))}
       </div>
-    </div>
+        </div>
+      </details>
+    </>
   );
 }

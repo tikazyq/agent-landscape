@@ -2,19 +2,56 @@ import { useState, useEffect, useRef, createContext, useContext, lazy, Suspense 
 
 const SharePoster = lazy(() => import("./SharePoster"));
 
+export function tint(color, opacity) {
+  return `color-mix(in srgb, ${color} ${parseInt(opacity, 16) * 100 / 255}%, transparent)`;
+}
+
 export const C = {
-  bg:"#06080d", surface:"#0d1117", surfaceAlt:"#131a24",
-  border:"#1b2433", text:"#e1e7ef", textSub:"#8b95a5", textDim:"#525e70",
-  blue:"#4d8eff", blueGlow:"rgba(77,142,255,0.12)",
-  green:"#34d399", greenGlow:"rgba(52,211,153,0.10)",
-  amber:"#fbbf24", amberGlow:"rgba(251,191,36,0.10)",
-  rose:"#fb7185",
-  purple:"#a78bfa", purpleGlow:"rgba(167,139,250,0.10)",
-  cyan:"#22d3ee", cyanGlow:"rgba(34,211,238,0.10)",
+  bg: "var(--bg)",
+  surface: "var(--surface)",
+  surfaceAlt: "var(--surface-alt)",
+  border: "var(--border)",
+  text: "var(--text)",
+  textSub: "var(--text-sub)",
+  textDim: "var(--text-dim)",
+  blue: "var(--blue)",
+  green: "var(--green)",
+  amber: "var(--amber)",
+  rose: "var(--rose)",
+  purple: "var(--purple)",
+  cyan: "var(--cyan)",
+  blueGlow: tint("var(--blue)", "1f"),
+  greenGlow: tint("var(--green)", "1f"),
+  amberGlow: tint("var(--amber)", "1f"),
+  purpleGlow: tint("var(--purple)", "1f"),
+  cyanGlow: tint("var(--cyan)", "1f"),
 };
 
-export const mono = "'JetBrains Mono','SF Mono','Fira Code',monospace";
-export const sans = "'Inter',-apple-system,'Segoe UI',sans-serif";
+export const mono = "var(--mono)";
+export const sans = "var(--sans)";
+
+export function ThemeToggle({ lang }) {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
+
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]').content = next === "light" ? "#f4f7fa" : "#080a0f";
+    try { localStorage.setItem("theme", next); } catch {}
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("theme")) {
+      url.searchParams.delete("theme");
+      history.replaceState(null, "", url);
+    }
+    setTheme(next);
+  }
+
+  return (
+    <button className="pill" type="button" onClick={toggleTheme} aria-pressed={theme === "light"}>
+      {t({ en: "Dark / Light", zh: "深色 / 浅色" }, lang)}
+    </button>
+  );
+}
 
 export function useWidth() {
   const [w, setW] = useState(typeof window !== "undefined" ? window.innerWidth : 960);
@@ -33,15 +70,11 @@ export const t = (s, lang) => (typeof s === "object" ? s[lang] : s);
 
 export function LangToggle({ lang, setLang }) {
   return (
-    <div style={{ display:"inline-flex", background:C.surface, border:`1px solid ${C.border}`, borderRadius:20, overflow:"hidden" }}>
-      {["en","zh"].map(l => (
-        <button key={l} onClick={() => setLang(l)} style={{
-          background: lang===l ? C.blue+"22" : "transparent",
-          color: lang===l ? C.blue : C.textDim,
-          border:"none", padding:"5px 14px", cursor:"pointer",
-          fontFamily:mono, fontSize:11, fontWeight: lang===l ? 700 : 400,
-          transition:"all 0.15s ease",
-        }}>{l==="en"?"EN":"中文"}</button>
+    <div className="app-controls">
+      {[["en", "EN"], ["zh", "中文"]].map(([locale, label]) => (
+        <button key={locale} type="button" className="pill" aria-pressed={lang === locale} onClick={() => setLang(locale)}>
+          {label}
+        </button>
       ))}
     </div>
   );
@@ -121,7 +154,7 @@ export function ShareButton({ lang, mobile, title, subtitle }) {
           color: C.textDim,
           border:`1px solid ${C.border}`,
           borderRadius:20, padding: mobile ? "5px 12px" : "6px 14px",
-          cursor:"pointer", fontFamily:mono, fontSize: mobile ? 10 : 11,
+          cursor:"pointer", fontFamily:mono, fontSize: 15,
           fontWeight:500, transition:"all 0.15s ease",
         }}>
           <span style={{fontSize: mobile ? 11 : 13}}>↗</span>
@@ -130,7 +163,7 @@ export function ShareButton({ lang, mobile, title, subtitle }) {
 
         {showMenu && (
           <div ref={menuRef} style={{
-            position:"absolute", top:"calc(100% + 8px)", right:0, zIndex:1000,
+            position:"absolute", top:"calc(100% + 8px)", left:0, zIndex:1000,
             background:C.surface, border:`1px solid ${C.border}`, borderRadius:12,
             padding:6, minWidth:220, boxShadow:"0 8px 32px rgba(0,0,0,0.5)",
           }}>
@@ -170,8 +203,8 @@ export function ShareButton({ lang, mobile, title, subtitle }) {
 export function Tag({ children, color, mobile }) {
   return (
     <span style={{
-      fontSize: mobile?8:9, color, background:color+"18", padding:"2px 6px",
-      borderRadius:3, fontFamily:mono, fontWeight:600, border:`1px solid ${color}22`, whiteSpace:"nowrap",
+      fontSize: mobile?8:9, color, background:tint(color,"18"), padding:"2px 6px",
+      borderRadius:3, fontFamily:mono, fontWeight:600, border:`1px solid ${tint(color,"22")}`, whiteSpace:"nowrap",
     }}>{children}</span>
   );
 }

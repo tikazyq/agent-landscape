@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { C, mono, sans, useWidth, t } from "../shared";
+import { C, tint, mono, sans, useWidth, t } from "../shared";
 
 const insights = [
   {
@@ -122,9 +122,9 @@ function InsightCard({ item, expanded, onToggle, lang, mobile }) {
       onClick={onToggle}
       style={{
         background: expanded
-          ? `linear-gradient(135deg, ${item.color}10, ${C.surface})`
+          ? `linear-gradient(135deg, ${tint(item.color,"10")}, ${C.surface})`
           : C.surface,
-        border: `1px solid ${expanded ? item.color + "44" : C.border}`,
+        border: `1px solid ${expanded ? tint(item.color,"44") : C.border}`,
         borderRadius: 10,
         padding: mobile ? "14px" : "18px 20px",
         cursor: "pointer",
@@ -162,13 +162,13 @@ function InsightCard({ item, expanded, onToggle, lang, mobile }) {
               style={{
                 marginTop: 14,
                 paddingTop: 14,
-                borderTop: `1px solid ${item.color}22`,
+                borderTop: `1px solid ${tint(item.color,"22")}`,
               }}
             >
               <div
                 style={{
-                  background: item.color + "12",
-                  border: `1px solid ${item.color}22`,
+                  background: tint(item.color,"12"),
+                  border: `1px solid ${tint(item.color,"22")}`,
                   borderRadius: 8,
                   padding: mobile ? "10px 12px" : "12px 16px",
                 }}
