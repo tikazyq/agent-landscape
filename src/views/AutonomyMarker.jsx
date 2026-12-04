@@ -6,14 +6,15 @@ export default function AutonomyMarker({ lang }) {
       <strong>{t({ en: "WE ARE HERE", zh: "当前位置" }, lang)}</strong>
       <div aria-hidden="true">
         <div className="spectrum-track">
-          <span className="spectrum-fill" />
-          <span className="spectrum-point march" />
-          <span className="spectrum-point december" />
+          <span className="spectrum-range december-mainstream" />
+          <span className="spectrum-range december-frontier" />
+          <span className="spectrum-point march-mainstream" />
+          <span className="spectrum-point march-frontier" />
         </div>
-        <div className="spectrum-levels">{["L0", "L1", "L2", "L3", "L4", "L5"].map(level => <span key={level}>{level}</span>)}</div>
+        <div className="spectrum-levels">{["L1", "L2", "L3", "L4", "L5"].map(level => <span key={level}>{level}</span>)}</div>
       </div>
-      <p>{t({ en: "L2–L3 mainstream · L3–L4 workbenches & factories", zh: "主流处于 L2–L3 · 工作台和软件工厂处于 L3–L4" }, lang)}</p>
-      <p>{t({ en: "Mar 45% → Dec 58% on the illustrated scale", zh: "示意刻度：3 月 45% → 12 月 58%" }, lang)}</p>
+      <p>{t({ en: "Mar 2026 baseline: mainstream L2 · frontier L3", zh: "2026 年 3 月基线：主流 L2 · 前沿 L3" }, lang)}</p>
+      <p>{t({ en: "Dec 2026: mainstream L2–L3 · frontier L3–L4", zh: "2026 年 12 月：主流 L2–L3 · 前沿 L3–L4" }, lang)}</p>
       <p>
         {t({ en: "63% of surveyed technologists rarely or never use full autopilot.", zh: "63% 的受访技术从业者很少或从不使用全自动模式。" }, lang)}
         {" "}<a href="https://survey.stackoverflow.co/2026">{t({ en: "Stack Overflow 2026", zh: "Stack Overflow 2026 年调查" }, lang)}</a>
