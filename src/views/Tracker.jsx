@@ -16,7 +16,7 @@ const march = [
     sources: [["ACP Registry", "https://agentclientprotocol.com/get-started/registry"], ["T3 Code ACP guide", "https://github.com/pingdotgg/t3code/blob/v0.1.13/docs/user/providers-acp.md"]] },
   { id: "P2", grade: "early", horizon: ["2027, possibly 2028 for consumers", "2027 年，消费端可能要到 2028 年"],
     title: ["A2UI displaces separate mobile builds", "A2UI 取代单独开发的移动应用"],
-    verdict: ["A2UI 1.0 shipped in November. Whether it replaces separate mobile builds remains open.", "A2UI 1.0 已于 11 月发布，能否取代单独开发的移动应用仍待验证。"],
+    verdict: ["A2UI 1.0 can render on phones, but widespread replacement of separate mobile apps has not been measured.", "A2UI 1.0 已能在手机上渲染，但是否会大范围取代独立移动应用尚未测量。"],
     sources: [["Google A2UI 1.0", "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences/"]] },
   { id: "P3", grade: "early", horizon: ["2028+", "2028 年及以后"],
     title: ["Terminals become agent-to-agent interfaces", "终端变成 Agent 之间的接口"],
