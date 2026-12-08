@@ -4,7 +4,7 @@ const forecasts = [
   {
     title: { en: "Multi-agent workbenches become the main screen", zh: "多智能体工作台成为主要界面" },
     description: { en: "People who run several agents will favor workbenches that are extensible and let them control how jobs run.", zh: "经常同时运行多个智能体的人，会偏好可扩展且能管理任务执行方式的工作台。" },
-    check: { en: "Among weekly users of three or more concurrent sessions, at least half name a workbench as their main interface. Audit stable extensions and native session, permission, and delegation controls; similar retention for ACP-only products weakens the explanation.", zh: "在每周使用三个及以上并发会话的人中，至少一半将工作台列为主要界面。检查头部产品是否有稳定扩展，以及会话、权限和委派的原生控制；若仅支持 ACP 的产品留存相近，这一解释就会减弱。" }, confidence: "75%",
+    check: { en: "At least half of surveyed weekly users who run three or more concurrent sessions name a workbench as their main interface. Audit leading products for stable extensions and native controls for sessions, permissions, and delegation. Comparable retention from a leading ACP-only product would weaken the explanation.", zh: "在每周使用三个及以上并发会话的受访者中，至少一半把工作台作为主要界面。检查头部产品是否提供稳定扩展，以及会话、权限和委派的原生控制。如果只提供 ACP 的领先产品也有相近留存率，就会削弱这个解释。" }, confidence: "75%",
   },
   {
     title: { en: "Review gets easier and interruptions fall", zh: "审查更容易，打扰更少" },
