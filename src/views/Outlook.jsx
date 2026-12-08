@@ -9,7 +9,7 @@ const forecasts = [
   {
     title: { en: "Review gets easier and interruptions fall", zh: "审查更容易，打扰更少" },
     description: { en: "When code is already waiting for a decision, faster generation has limited effect. Better checks and fewer interruptions should improve delivery.", zh: "代码已经在等人决定时，生成速度再快帮助有限。更好的检查和更少打扰应能改善交付。" },
-    check: { en: "In at least two comparable deployments, compare isolated CI, quiet hours, or independent review with generation-speed improvements on review time, rework, off-hours approvals, delivery, and error rates.", zh: "至少在两个可比较的部署中，对比隔离 CI、免打扰时段或独立审查与单纯提升生成速度，在审查时长、返工、非工作时间审批、交付结果和错误率上的影响。" }, confidence: "80%",
+    check: { en: "In at least two comparable deployments, isolated CI, quiet hours, or independent review improve review time, rework, or off-hours approvals more than a token-speed upgrade. Compare shipped output and error rates too.", zh: "至少在两个可比较的部署中，隔离 CI、安静时段或独立审查对审查时长、返工或非工作时间审批的改善，大于单纯提升 token 速度的效果。也比较交付结果和错误率。" }, confidence: "80%",
   },
   {
     title: { en: "Teams can swap agent execution environments", zh: "团队可以替换智能体执行环境" },
@@ -24,7 +24,7 @@ const forecasts = [
   {
     title: { en: "Company catalogs spread faster than open marketplaces", zh: "公司目录比开放市场普及更快" },
     description: { en: "An approved internal catalog is easier to deploy than a cross-company market with portable authority and revocation.", zh: "部署获批的内部目录，比建立具备可移植授权与撤销机制的跨公司市场容易。" },
-    check: { en: "Compare named production deployments of private catalogs with open markets that sustain third-party transactions; inspect portable delegated identity, authorization, revocation, and independent operators.", zh: "比较具名生产环境中的私有目录与持续产生第三方交易的开放市场；检查可移植的委托身份、授权、撤销和独立运营方参与。" }, confidence: "80%",
+    check: { en: "Compare named production deployments of private catalogs with open markets that sustain third-party transactions; inspect portable delegated identity, consent, revocation, and independent operators.", zh: "比较具名生产环境中的私有目录与持续产生第三方交易的开放市场；检查可移植的委托身份、授权同意、撤销和独立运营方参与。" }, confidence: "80%",
   },
 ];
 
@@ -32,7 +32,7 @@ export default function Outlook({ lang }) {
   return (
     <section className="refresh-section" aria-labelledby="outlook-title">
       <h2 id="outlook-title">{t({ en: "Five bets for December 2027", zh: "给 2027 年 12 月的五个判断" }, lang)}</h2>
-      <p className="section-note">{t({ en: "Checks dated Dec 4, 2026", zh: "核对方式于 2026 年 12 月 4 日确定" }, lang)}</p>
+      <p className="section-note">{t({ en: "Checks due December 4, 2027", zh: "2027 年 12 月 4 日核对" }, lang)}</p>
       <div className="card-grid">
         {forecasts.map(({ title, description, check, confidence }, index) => (
           <article className="refresh-card" key={title.en} style={{ "--accent": index % 2 ? "var(--cyan)" : "var(--blue)" }}>
