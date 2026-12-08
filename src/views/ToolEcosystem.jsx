@@ -34,6 +34,21 @@ const tools = [
   {name:"OpenCode",by:"Open Source",type:"CLI Agent",
     desc:{en:"Open-source ACP-compatible terminal agent",zh:"开源 ACP 兼容终端 agent"},
     protocols:["MCP","ACP"],levels:[2,3]},
+  {name:"CodeBuddy",by:"Tencent",type:"CLI Agent",
+    desc:{
+      en:"Tencent’s coding agent spans an IDE, editor plugins and a CLI. Ask answers questions, Craft edits code and IDE Plan waits for approval. The CLI supports subagents, agent teams, allow/ask/deny rules and an OS-level Bash sandbox.",
+      zh:"腾讯的编程 Agent，提供 IDE、编辑器插件和命令行。Ask 模式答疑，Craft 模式改代码，IDE 的 Plan 模式先拟定方案，再等用户批准。命令行支持子 Agent、Agent 团队、允许／询问／拒绝规则和操作系统级 Bash 沙箱。",
+    },
+    protocols:["MCP"],levels:[1,2,3,4],
+    sources:[
+      [{en:"Product overview",zh:"产品概览"},"https://cloud.tencent.com/document/product/1831/134342"],
+      [{en:"Craft mode",zh:"Craft 模式"},"https://cloud.tencent.com/document/product/1831/134360"],
+      [{en:"IDE Plan mode",zh:"IDE Plan 模式"},"https://www.codebuddy.cn/docs/ide/Features/Plan-Mode"],
+      [{en:"Headless CLI",zh:"命令行无人值守模式"},"https://www.codebuddy.cn/docs/cli/headless"],
+      [{en:"Agent teams",zh:"Agent 团队"},"https://www.codebuddy.cn/docs/cli/agent-teams"],
+      [{en:"CLI permissions",zh:"命令行权限"},"https://www.codebuddy.cn/docs/cli/permission-modes"],
+      [{en:"Bash sandbox",zh:"Bash 沙箱"},"https://www.codebuddy.cn/docs/cli/bash-sandboxing"],
+    ]},
   {name:"Cursor → Grok Build",by:"SpaceX",type:"Workbench",
     desc:{en:"Cursor's successor coordinates coding agents on desktop and in the terminal.",zh:"Cursor 的后继产品，在桌面和终端中协调编程 Agent。"},
     protocols:[],levels:[2,3,4]},
@@ -46,6 +61,18 @@ const tools = [
   {name:"Superset",by:"Open Source",type:"Workbench",
     desc:{en:"Run multiple coding agents with isolated Git worktrees.",zh:"通过隔离的 Git 工作树并行运行多个编程 Agent。"},
     protocols:[],levels:[2,3,4]},
+  {name:"WorkBuddy",by:"Tencent",type:"Workbench",
+    desc:{
+      en:"Tencent’s office agent works from the desktop, WeChat and WeCom. A single expert handles a task directly, or a team lead splits work among experts. Desktop workspace permissions are sandboxed by default. The enterprise edition adds organization-level access controls and audit logs.",
+      zh:"腾讯的办公 Agent，可从桌面端、微信和企业微信使用。任务可以交给单个专家，也可以由专家团队的负责人拆分后并行处理。桌面端默认在沙箱权限下访问工作区，企业版提供组织权限管理和审计日志。",
+    },
+    protocols:[],levels:[3,4],
+    sources:[
+      [{en:"Product overview",zh:"产品概览"},"https://cloud.tencent.com/document/product/1831/134384"],
+      [{en:"Expert modes",zh:"专家模式"},"https://cloud.tencent.com/document/product/1831/134393"],
+      [{en:"Desktop permissions",zh:"桌面端权限"},"https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Permission-Modes"],
+      [{en:"Enterprise controls",zh:"企业管理"},"https://www.workbuddy.cn/enterprise/"],
+    ]},
   {name:"JetBrains AI",by:"JetBrains",type:"IDE",
     desc:{en:"AI integration with ACP Agent Registry for all JetBrains IDEs",zh:"通过 ACP Agent Registry 为所有 JetBrains IDE 提供 AI 集成"},
     protocols:["MCP","ACP"],levels:[2,3]},
@@ -58,6 +85,17 @@ const tools = [
   {name:"Claude Code RC",by:"Anthropic",type:"Mobile",
     desc:{en:"Remote Control — continue terminal sessions from phone",zh:"Remote Control — 从手机继续终端会话"},
     protocols:[],levels:[3,4]},
+  {name:"Instinct",by:"Spear Street Technology",type:"Mobile",
+    desc:{
+      en:"A personal assistant you can text via SMS, iMessage or WhatsApp, or reach by phone. The founder describes Trusted Person as a network of approved contacts with relationship-specific permissions. Instinct’s India terms require purchase-by-purchase confirmation of the seller and total price.",
+      zh:"可以用短信、iMessage、WhatsApp 或电话联系的个人助手。据创始人介绍，Trusted Person 只连接获准的联系人，并可按关系设置权限。Instinct 的印度地区条款要求用户逐笔确认卖家和总价。",
+    },
+    protocols:[],levels:[3,4],
+    sources:[
+      [{en:"Launch announcement",zh:"发布公告"},"https://x.com/noahrshinn/status/2092691344456351744"],
+      [{en:"Trusted Person",zh:"Trusted Person（可信联系人）"},"https://x.com/noahrshinn/status/2097794967574028448"],
+      [{en:"Terms of service",zh:"服务条款"},"https://instinct.com/terms"],
+    ]},
   {name:"CopilotKit",by:"CopilotKit",type:"Framework",
     desc:{en:"AG-UI protocol creator — full-stack agentic app framework",zh:"AG-UI 协议创建者 — 全栈 agentic 应用框架"},
     protocols:["AG-UI","A2UI","MCP"],levels:[2,3,4,5]},
@@ -122,6 +160,11 @@ export default function ToolEcosystem({lang}) {
                     ))}
                     {tool.levels.map(value => <span className="pill" key={value}>L{value}</span>)}
                   </div>
+                  {tool.sources && (
+                    <div className="evidence">
+                      {tool.sources.map(([label, href]) => <a key={href} href={href}>{t(label,lang)}</a>)}
+                    </div>
+                  )}
                 </article>
               ))}
             </div>

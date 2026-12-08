@@ -27,6 +27,8 @@ The discussion evolved through protocol research, architecture design, workflow 
 
 **"WE ARE HERE" marker**: Positioned at L2-L3 boundary (45% on the spectrum bar). L2 labeled "MAINSTREAM", L3 labeled "FRONTIER".
 
+**December product examples** cover Instinct’s text and voice endpoints, per-purchase confirmation under its India terms, and Trusted Person peer coordination. WorkBuddy appears at the desktop and messaging endpoints and in harness permissions and expert coordination. CodeBuddy appears at the terminal and IDE endpoints, in harness permissions and coordination, and in local execution with the CLI Bash sandbox.
+
 #### 📈 Progression — L0→L5 Automation Stages
 
 **What it shows**: Six levels of AI-assisted development, from fully manual to autonomous multi-agent orchestration.
@@ -64,11 +66,13 @@ The discussion evolved through protocol research, architecture design, workflow 
 
 #### 🧰 Tools — Ecosystem Map
 
-**What it shows**: 17 tools/products organized by type (CLI Agent, IDE, Mobile, Framework, Platform), each annotated with supported protocols and applicable automation levels.
+**What it shows**: 21 tools and products across CLI Agents, Editors, Mobile Controls, Frameworks, Platforms, Workbenches, and Sandboxes. Cards show applicable automation levels and documented protocol support.
 
 **Filterable by level**: Click L3 to see only tools that work at semi-autonomous level.
 
-**Tools included**: Claude Code, Gemini CLI, Codex CLI, Aider, OpenCode, Cursor, Windsurf, JetBrains AI, Zed, GitHub Copilot, Claude Code RC, Pocket Agent, Moshi, CopilotKit, Google ADK, LangGraph, BeeAI.
+**Tools included**: Claude Code, Gemini CLI, Codex CLI, OpenCode, CodeBuddy, Cursor → Grok Build, Windsurf → Devin Desktop, T3 Code, Superset, WorkBuddy, JetBrains AI, Zed, GitHub Copilot, Claude Code RC, Instinct, CopilotKit, Google ADK, LangGraph, BeeAI, Scion, E2B.
+
+The Instinct, WorkBuddy, and CodeBuddy cards link to vendor documentation and product announcements in both languages. Protocol badges indicate documented support for the named standard.
 
 ### 💡 WHY Mode
 
@@ -143,4 +147,4 @@ All protocol information was researched via web search during the conversation. 
 
 4. **"WE ARE HERE" positioning**: L2 mainstream / L3 frontier reflects March 2026 state. Most developers use Copilot inline (L2). Early adopters use Claude Code agentic mode (L3). L4/L5 are experimental.
 
-5. **Tool selection**: The 17 tools in ToolEcosystem are not exhaustive. They were selected based on: protocol support (ACP/MCP/A2A), community adoption, and relevance to the L0-L5 framework.
+5. **Tool selection** draws on documented capabilities, community adoption, and relevance to the L0–L5 framework.

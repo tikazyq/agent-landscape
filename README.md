@@ -59,7 +59,7 @@ src/
   📈 Progression   L0→L5 automation stages
   🎯 Examples      Same task, six levels compared
   🌅 Day in Life   One developer's actual day
-  🧰 Tools         17 tools mapped to protocols
+  🧰 Tools         21 tools mapped to protocols and automation levels
 
 💡 WHY ── why it matters, what's next
   🔮 Insights      8 core observations
