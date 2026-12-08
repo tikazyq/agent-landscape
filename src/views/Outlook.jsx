@@ -2,49 +2,44 @@ import { t } from "../shared";
 
 const forecasts = [
   {
-    id: "N1",
-    title: { en: "Workbenches become the default for power users", zh: "工作台成为重度用户的首选" },
-    description: { en: "Extension APIs and deep native harness support decide which ones stick.", zh: "扩展 API 和与 Agent 运行框架的深度原生集成，将决定用户会长期使用哪些工作台。" },
-    check: { en: "Survey weekly primary interfaces for people running three or more concurrent sessions and audit leading integrations.", zh: "调查同时运行三个或更多会话的用户每周主要使用哪个界面，并审查领先产品的集成能力。" },
+    title: { en: "Multi-agent workbenches become the main screen", zh: "多智能体工作台成为主要界面" },
+    description: { en: "People who run several agents will favor workbenches that are extensible and let them control how jobs run.", zh: "经常同时运行多个智能体的人，会偏好可扩展且能管理任务执行方式的工作台。" },
+    check: { en: "Among weekly users of three or more concurrent sessions, at least half name a workbench as their main interface. Audit stable extensions and native session, permission, and delegation controls; similar retention for ACP-only products weakens the explanation.", zh: "在每周使用三个及以上并发会话的人中，至少一半将工作台列为主要界面。检查头部产品是否有稳定扩展，以及会话、权限和委派的原生控制；若仅支持 ACP 的产品留存相近，这一解释就会减弱。" }, confidence: "75%",
   },
   {
-    id: "N2",
-    title: { en: "Verification and attention controls outweigh raw token speed", zh: "验证与注意力管理比 Token 速度更重要" },
-    description: { en: "Isolated CI, quiet hours and independent review reduce the time people spend supervising runs.", zh: "隔离的 CI、免打扰时段和独立审查可以减少人工监督耗时。" },
-    check: { en: "Compare review time, rework and off-hours interruptions on comparable repos with isolated CI, quiet hours and independent review.", zh: "在可比较的仓库中，评估隔离的 CI、免打扰时段和独立审查对审查用时、返工和非工作时间打扰的影响。" },
+    title: { en: "Review gets easier and interruptions fall", zh: "审查更容易，打扰更少" },
+    description: { en: "When code is already waiting for a decision, faster generation has limited effect. Better checks and fewer interruptions should improve delivery.", zh: "代码已经在等人决定时，生成速度再快帮助有限。更好的检查和更少打扰应能改善交付。" },
+    check: { en: "In at least two comparable deployments, compare isolated CI, quiet hours, or independent review with generation-speed improvements on review time, rework, off-hours approvals, delivery, and error rates.", zh: "至少在两个可比较的部署中，对比隔离 CI、免打扰时段或独立审查与单纯提升生成速度，在审查时长、返工、非工作时间审批、交付结果和错误率上的影响。" }, confidence: "80%",
   },
   {
-    id: "N3",
-    title: { en: "Isolated fleet execution becomes a commodity", zh: "Agent 团队的隔离执行成为通用能力" },
-    description: { en: "Firecracker microVMs, gVisor sandboxes, Kubernetes agent-sandbox and hubs that route work to runtime brokers make this possible.", zh: "Firecracker 微虚拟机、gVisor 沙箱、Kubernetes agent-sandbox，以及通过运行时代理分配任务的控制中心，让这一点成为可能。" },
-    check: { en: "Find three production factories running the same job contract across two runtime options.", zh: "找到三个投入生产的软件工厂，每个都能在两种运行环境中按同一任务约定执行工作。" },
+    title: { en: "Teams can swap agent execution environments", zh: "团队可以替换智能体执行环境" },
+    description: { en: "The same job should run on different isolated backends and return equivalent files and results.", zh: "同一任务应能在不同隔离后端运行，并交回等价的文件和结果。" },
+    check: { en: "Find three named production teams running the same job definition on two execution backends and producing equivalent environments and results.", zh: "找到三支具名生产团队，让同一任务定义在两种执行后端运行，并产出等价环境与结果。" }, confidence: "75%",
   },
   {
-    id: "N4",
-    title: { en: "A2UI and MCP Apps land first in internal dashboards and chat panes", zh: "A2UI 和 MCP Apps 率先落地内部看板和聊天面板" },
-    description: { en: "Internal interfaces can share catalogs and run inside managed hosts.", zh: "内部界面可以共享组件目录，并在受控宿主中运行。" },
-    check: { en: "Count documented production replacements for internal views and standalone consumer apps.", zh: "分别统计有记录的生产替换案例：内部界面和独立消费应用各有多少。" },
+    title: { en: "Agent-built interfaces appear first in work apps", zh: "智能体生成的界面先进入工作应用" },
+    description: { en: "Forms, charts, and approval controls should land in internal dashboards and chat before standalone consumer apps.", zh: "表单、图表和审批控件应先进入内部看板和聊天，再进入独立消费应用。" },
+    check: { en: "Find at least five dated public production cases replacing dashboards or chat interfaces, and fewer qualifying standalone consumer apps. Count A2UI and MCP Apps separately.", zh: "找到至少五个有日期的公开生产案例，证明看板或聊天界面被替代，且符合条件的独立消费应用更少。分别统计 A2UI 和 MCP Apps。" }, confidence: "65%",
   },
   {
-    id: "N5",
-    title: { en: "Private registries gain adoption faster than open marketplaces", zh: "私有注册目录的普及速度超过开放市场" },
-    description: { en: "Private catalogs can use existing permissions while portable identity and consent mature.", zh: "在可移植身份和授权标准成熟之前，私有目录可以沿用组织现有的权限管理。" },
-    check: { en: "Compare named deployments and open cross-company transactions with portable delegated identity and consent.", zh: "比较有公开名称的私有目录部署与开放的跨公司交易，核对后者是否具备可移植的委托身份和授权。" },
+    title: { en: "Company catalogs spread faster than open marketplaces", zh: "公司目录比开放市场普及更快" },
+    description: { en: "An approved internal catalog is easier to deploy than a cross-company market with portable authority and revocation.", zh: "部署获批的内部目录，比建立具备可移植授权与撤销机制的跨公司市场容易。" },
+    check: { en: "Compare named production deployments of private catalogs with open markets that sustain third-party transactions; inspect portable delegated identity, authorization, revocation, and independent operators.", zh: "比较具名生产环境中的私有目录与持续产生第三方交易的开放市场；检查可移植的委托身份、授权、撤销和独立运营方参与。" }, confidence: "80%",
   },
 ];
 
 export default function Outlook({ lang }) {
   return (
     <section className="refresh-section" aria-labelledby="outlook-title">
-      <h2 id="outlook-title">{t({ en: "2027 Outlook", zh: "2027 年展望" }, lang)}</h2>
-      <p className="section-note">{t({ en: "Check back in December 2027", zh: "全部预测将于 2027 年 12 月验证" }, lang)}</p>
+      <h2 id="outlook-title">{t({ en: "Five bets for December 2027", zh: "给 2027 年 12 月的五个判断" }, lang)}</h2>
+      <p className="section-note">{t({ en: "Checks dated Dec 4, 2026", zh: "核对方式于 2026 年 12 月 4 日确定" }, lang)}</p>
       <div className="card-grid">
-        {forecasts.map(({ id, title, description, check }, index) => (
-          <article className="refresh-card" key={id} style={{ "--accent": index % 2 ? "var(--cyan)" : "var(--blue)" }}>
-            <p className="card-meta">{id}</p>
+        {forecasts.map(({ title, description, check, confidence }, index) => (
+          <article className="refresh-card" key={title.en} style={{ "--accent": index % 2 ? "var(--cyan)" : "var(--blue)" }}>
+            <p className="card-meta">{confidence}</p>
             <h3>{t(title, lang)}</h3>
             <p>{t(description, lang)}</p>
-            <p><strong>{t({ en: "How we’ll check", zh: "验证方式" }, lang)}</strong> · {t(check, lang)}</p>
+            <p><strong>{t({ en: "How we’ll check", zh: "核对方式" }, lang)}</strong> · {t(check, lang)}</p>
           </article>
         ))}
       </div>
