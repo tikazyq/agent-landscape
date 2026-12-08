@@ -27,7 +27,7 @@ The discussion evolved through protocol research, architecture design, workflow 
 
 **"WE ARE HERE" marker**: Positioned at L2-L3 boundary (45% on the spectrum bar). L2 labeled "MAINSTREAM", L3 labeled "FRONTIER".
 
-**December product examples** cover Instinct’s text and voice endpoints, per-purchase confirmation under its India terms, and Trusted Person peer coordination. WorkBuddy appears at the desktop and messaging endpoints and in harness permissions and expert coordination. CodeBuddy appears at the terminal and IDE endpoints, in harness permissions and coordination, and in local execution with the CLI Bash sandbox.
+**December product examples** cover Instinct’s text and voice endpoints, per-merchant, per-amount Stripe Link approval and user-assigned oversight under its current terms, and Trusted Person peer coordination. WorkBuddy appears at the desktop and messaging endpoints and in harness permissions and expert coordination. CodeBuddy appears at the terminal and IDE endpoints, in harness permissions and coordination, and in local execution with the CLI Bash sandbox.
 
 #### 📈 Progression — L0→L5 Automation Stages
 

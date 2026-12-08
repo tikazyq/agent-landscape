@@ -87,14 +87,15 @@ const tools = [
     protocols:[],levels:[3,4]},
   {name:"Instinct",by:"Spear Street Technology",type:"Mobile",
     desc:{
-      en:"A personal assistant you can text via SMS, iMessage or WhatsApp, or reach by phone. The founder describes Trusted Person as a network of approved contacts with relationship-specific permissions. Instinct’s India terms require purchase-by-purchase confirmation of the seller and total price.",
-      zh:"可以用短信、iMessage、WhatsApp 或电话联系的个人助手。据创始人介绍，Trusted Person 只连接获准的联系人，并可按关系设置权限。Instinct 的印度地区条款要求用户逐笔确认卖家和总价。",
+      en:"A personal assistant you can text via SMS, iMessage or WhatsApp, or reach by phone. The founder describes Trusted Person as a network of approved contacts with relationship-specific permissions. Reported Stripe Link checkout uses per-merchant, per-amount approval with a one-use credential, while current terms assign email and booking oversight to the user.",
+      zh:"可通过短信、iMessage、WhatsApp 或电话联系的个人助手。据创始人介绍，Trusted Person 只连接获准联系人并按关系授权。已报道的 Stripe Link 结账采用按商户和金额的逐笔授权与一次性凭证，现行条款则将邮件与预订的监督责任交由用户。",
     },
     protocols:[],levels:[3,4],
     sources:[
       [{en:"Launch announcement",zh:"发布公告"},"https://x.com/noahrshinn/status/2092691344456351744"],
       [{en:"Trusted Person",zh:"Trusted Person（可信联系人）"},"https://x.com/noahrshinn/status/2097794967574028448"],
       [{en:"Terms of service",zh:"服务条款"},"https://instinct.com/terms"],
+      [{en:"Stripe Link documentation",zh:"Stripe Link 文档"},"https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/use-link-wallet-pay-online.md?locale=en-US"],
     ]},
   {name:"CopilotKit",by:"CopilotKit",type:"Framework",
     desc:{en:"AG-UI protocol creator — full-stack agentic app framework",zh:"AG-UI 协议创建者 — 全栈 agentic 应用框架"},
@@ -162,7 +163,7 @@ export default function ToolEcosystem({lang}) {
                   </div>
                   {tool.sources && (
                     <div className="evidence">
-                      {tool.sources.map(([label, href]) => <a key={href} href={href}>{t(label,lang)}</a>)}
+                      {tool.sources.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{t(label,lang)}</a>)}
                     </div>
                   )}
                 </article>
